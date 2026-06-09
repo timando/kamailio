@@ -206,6 +206,7 @@ static sr_kemi_t sr_kemi_log_systemd_exports[] = {
 
 int mod_register(char *path, int *dlflags, void *p1, void *p2)
 {
+	sr_kemi_modules_add(sr_kemi_log_systemd_exports);
 	if(_km_log_engine_type == 0)
 		return 0;
 
@@ -214,6 +215,5 @@ int mod_register(char *path, int *dlflags, void *p1, void *p2)
 
 	km_log_func_set(&_lc_core_log_systemd);
 	_lc_log_systemd = 1;
-	sr_kemi_modules_add(sr_kemi_log_systemd_exports);
 	return 0;
 }
